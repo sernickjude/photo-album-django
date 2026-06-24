@@ -3,7 +3,7 @@
 A production-ready Photo Album Management web application built with Django, Cloudinary, and PostgreSQL, deployed on Render.
 
 ## Live Demo
-https://photo-album-django-dwp3.onrender.com
+https://photo-album-django-39t9.onrender.com
 
 ## Features
 - User authentication (login/logout)
