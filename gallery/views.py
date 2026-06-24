@@ -5,6 +5,7 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.contrib.auth.forms import UserCreationForm
 
 from .forms import AlbumForm, PhotoForm
 from .models import Album, Photo
@@ -24,6 +25,19 @@ class PhotoOwnerMixin(UserPassesTestMixin):
     def test_func(self):
         obj = self.get_object()
         return self.request.user == obj.album.owner or self.request.user.is_staff
+
+
+# --- Auth Views ---
+
+class SignUpView(CreateView):
+    form_class = UserCreationForm
+    template_name = 'gallery/signup.html'
+    success_url = reverse_lazy('login')
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(self.request, "Account created! You can now log in.")
+        return response
 
 
 # --- Album Views ---
@@ -157,3 +171,4 @@ class PhotoDeleteView(LoginRequiredMixin, PhotoOwnerMixin, DeleteView):
                 print(f"Cloudinary error: {e}")
         messages.success(self.request, f"Photo '{self.object.title}' deleted.")
         return super().form_valid(form)
+

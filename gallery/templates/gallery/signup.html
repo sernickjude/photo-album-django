@@ -1,0 +1,28 @@
+{% extends 'gallery/base.html' %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div style="max-width: 420px; margin: 4rem auto;">
+    <div class="card">
+        <div class="card-body">
+            <h2 style="margin-top:0; color: var(--primary);">Sign Up</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                    <small style="color:#888; display:block; margin-top:0.25rem;">{{ field.help_text }}</small>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Sign Up</button>
+            </form>
+            <p style="margin-top:1rem; text-align:center;">
+                <a href="{% url 'login' %}">Already have an account? Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
