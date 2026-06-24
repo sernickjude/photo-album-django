@@ -43,8 +43,7 @@ cloud-render/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Kristianjayl/photo-album-django.git
-cd photo-album-django
+gh repo clone sernickjude/photo-album-django
 ```
 
 ### 2. Create and activate virtual environment
@@ -109,4 +108,4 @@ python manage.py runserver
 | Edit/delete any album | ❌ | ❌ | ✅ |
 
 ## Author
-Christian Jile C. Balladares - IT383/BSIT-3A
+Aumento Sernick Jude P. - IT383/BSIT-3A
